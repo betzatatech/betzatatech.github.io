@@ -8,6 +8,6 @@
 
 **Source Code:** [Project Repository](https://github.com/betzatatech/betzatatech.github.io/tree/main/VertikalSMA2026)
 
-**Angkatan:** T.A 2026/2027
+**Angkatan:** 4 T.A 2026/2027
 
 **Project Lead:** William Darmawan
