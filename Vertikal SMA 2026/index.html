@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard 7KAIH — SMA Betzata Leilem VERTIKAL SMA 2026</title>
+  <link rel="icon" type="image/png" href="image/logobetzata.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <img src="./image/logobetzata.png" alt="Logo SMA Betzata Leilem" class="brand-badge"/>
+          <div>
+            <p class="eyebrow">Program VERTIKAL SMA - SMA Betzata Leilem</p>
+            <h1>Dashboard 7 Kebiasaan Anak Indonesia Hebat</h1>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="section-block achievement-section" aria-labelledby="heading-achievement-insights">
+        <div class="section-head achievement-head">
+          <div>
+            <span class="achievement-eyebrow">Sorotan Capaian &amp; Penghargaan Kebiasaan</span>
+            <h2 id="heading-achievement-insights">Insight Capaian Utama 7KAIH</h2>
+            <p class="section-sub" id="achievementSubtext">Ringkasan penghargaan capaian tertinggi, konsistensi, serta area prioritas berdasarkan data Gelombang 1–4.</p>
+          </div>
+          <span class="achievement-wave-pill" id="achievementWaveBadge">Gabungan Gelombang 1–4</span>
+        </div>
+
+        <div class="achievement-grid" id="achievementGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="control-panel" aria-label="Filter Gelombang dan Ringkasan Responden">
+        <div class="filter-bar">
+          <span class="filter-label">Pilih Gelombang:</span>
+          <div class="filter-buttons" role="group" aria-label="Filter Gelombang 7KAIH">
+            <button type="button" class="filter-btn active" data-wave="all">Gelombang 1–4</button>
+            <button type="button" class="filter-btn" data-wave="g1">Gelombang 1</button>
+            <button type="button" class="filter-btn" data-wave="g2">Gelombang 2</button>
+            <button type="button" class="filter-btn" data-wave="g3">Gelombang 3</button>
+            <button type="button" class="filter-btn" data-wave="g4">Gelombang 4</button>
+          </div>
+        </div>
+
+        <div class="respondent-strip" id="respondentStrip" aria-label="Jumlah Responden Tiap Gelombang">
+          <div class="resp-card" data-resp-wave="g1">
+            <span class="resp-wave">Gelombang 1</span>
+            <strong class="resp-count">110 Responden</strong>
+          </div>
+          <div class="resp-card" data-resp-wave="g2">
+            <span class="resp-wave">Gelombang 2</span>
+            <strong class="resp-count">111 Responden</strong>
+          </div>
+          <div class="resp-card" data-resp-wave="g3">
+            <span class="resp-wave">Gelombang 3</span>
+            <strong class="resp-count">107 Responden</strong>
+          </div>
+          <div class="resp-card" data-resp-wave="g4">
+            <span class="resp-wave">Gelombang 4</span>
+            <strong class="resp-count">106 Responden</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="heading-indikator">
+        <div class="section-head">
+          <div>
+            <h2 id="heading-indikator">Indikator Persentase 7 Kebiasaan</h2>
+            <p class="section-sub" id="indicatorSubtext">Menampilkan persentase capaian berdasarkan data Gabungan Gelombang 1–4.</p>
+          </div>
+        </div>
+        <div class="habits-grid" id="habitsGrid"></div>
+      </section>
+
+      <section class="section-block" aria-labelledby="heading-visual">
+        <div class="section-head">
+          <div>
+            <h2 id="heading-visual">Visualisasi Data &amp; Perbandingan Gelombang</h2>
+            <p class="section-sub">Grafik batang, donat, radar profil kebiasaan, dan grafik garis tren Gelombang 1–4.</p>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3 id="barChartTitle">Peringkat Persentase Kebiasaan</h3>
+                <p id="barChartSub">Perbandingan persentase 7 kebiasaan pada filter aktif</p>
+              </div>
+              <span class="badge-blue">Grafik Batang</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="barChart"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3 id="doughnutChartTitle">Proporsi Relatif 7 Kebiasaan</h3>
+                <p id="doughnutChartSub">Distribusi bobot relatif antar-kebiasaan pada gelombang terpilih</p>
+              </div>
+              <span class="badge-yellow">Grafik Donat</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="doughnutChart"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3 id="radarChartTitle">Profil Keseimbangan 7 Kebiasaan</h3>
+                <p id="radarChartSub">Pola kekuatan dan area prioritas pada filter aktif</p>
+              </div>
+              <span class="badge-blue">Grafik Radar</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="radarChart"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-card chart-card--wide">
+            <div class="chart-card-head">
+              <div>
+                <h3>Tren Perbandingan Gelombang 1–4</h3>
+                <p>Pergerakan persentase setiap kebiasaan dari Gelombang 1 hingga Gelombang 4 (titik kuning bertanda khusus pada G3 Bangun pagi menunjukkan data perlu diverifikasi)</p>
+              </div>
+              <span class="badge-yellow">Grafik Garis G1–G4</span>
+            </div>
+            <div class="chart-canvas-wrap chart-canvas-wrap--tall">
+              <canvas id="lineTrendChart"></canvas>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="heading-insight">
+        <div class="insight-card" id="insightBox">
+          <div class="insight-top">
+            <div>
+              <span class="insight-tag">Gemini Insight</span>
+              <h2 id="insightTitle">Ringkasan &amp; Rekomendasi — Gabungan Gelombang 1–4</h2>
+            </div>
+            <span class="insight-pill" id="insightScopePill">Fokus: Gabungan G1–G4</span>
+          </div>
+
+          <div id="verificationAlert" class="verification-banner hidden" role="status">
+            <strong>Perlu Diverifikasi — Bangun pagi (Gelombang 3):</strong>
+            Nilai literal tercatat <strong>50,28%</strong>, sedangkan terdapat catatan koreksi label sebesar <strong>81,43%</strong>. Nilai 50,28% tidak diubah secara diam-diam dan perlu diverifikasi label responsnya sebelum ditarik kesimpulan tunggal.
+          </div>
+
+          <div class="insight-columns">
+            <div class="insight-panel">
+              <h3>Temuan Utama</h3>
+              <ul id="insightFindings" class="insight-list"></ul>
+            </div>
+            <div class="insight-panel">
+              <h3>Rekomendasi Tindak Lanjut</h3>
+              <ul id="insightRecommendations" class="insight-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h3>Informasi Sekolah</h3>
+          <p class="footer-school">SMA Betzata Leilem</p>
+          <p class="footer-note">Dashboard Pemantauan 7 Kebiasaan Anak Indonesia Hebat (7KAIH) - Program VERTIKAL SMA</p>
+          <p><strong>Mr. Wolter Mongisidi M.Pd Gr.</strong>— Kepala Sekolah</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Anggota Tim</h3>
+          <ul class="footer-list">
+            <li><strong>William Nathanael Darmawan</strong> — Project Lead</li>
+            <li><strong>Chelsea Ezra Fily Langoi</strong> — Data Analyst</li>
+            <li><strong>Andrew William Emor</strong> — Gemini &amp; Insight Lead</li>
+            <li><strong>Samuel Praiser Toalu</strong> — Dashboard Lead</li>
+            <li><strong>Kimberly Divania Shawn Lengkey</strong> — Presentation Lead</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Guru Pembimbing</h3>
+          <ul class="footer-list">
+            <li><strong>Mr. Allan Alfian Posumah S.Pd</strong> — Guru Substansi 7KAIH</li>
+            <li><strong>Ms. Mawar Sharon Pua S.T.</strong> — Guru Pendamping</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-member-strip" aria-label="Member of">
+        <span class="footer-member-label">Member of</span>
+        <div class="footer-member-box">
+          <img
+            src="./image/logs.png"
+            alt="Member of Association of Christian Schools International, Majelis Pendidikan Kristen di Indonesia, dan Association of Classical Christian Schools"
+            class="footer-member-img"
+          />
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <span>SMA Betzata Leilem</span>
+        <span><a href="http://betzata-abd.org" target="_blank" rel="noopener noreferrer">betzata-abd.org</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <div
+    class="action-modal-backdrop hidden"
+    id="habitActionModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="actionModalTitle"
+    aria-describedby="actionModalSubtitle"
+  >
+    <div class="action-modal-dialog" role="document">
+      <div class="action-modal-header">
+        <div>
+          <span class="action-modal-eyebrow" id="actionModalBadge">Saran Tindakan Praktis</span>
+          <h2 class="action-modal-title" id="actionModalTitle">Nama Kebiasaan</h2>
+          <p class="action-modal-subtitle" id="actionModalSubtitle">Konteks gelombang aktif</p>
+        </div>
+        <button
+          type="button"
+          class="action-modal-close"
+          id="closeActionModalBtn"
+          aria-label="Tutup jendela saran aksi"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="action-modal-body" id="actionModalBody"></div>
+
+      <div class="action-modal-footer">
+        <button type="button" class="action-modal-done-btn" id="doneActionModalBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
