@@ -4,7 +4,7 @@
 
 #### Vertikal SMA 2026
 
-**Website:** [Dashboard 7KAIH](https://betzatatech.github.io/VertikalSMA2026)
+**Link:** [Dashboard 7KAIH](https://betzatatech.github.io/VertikalSMA2026)
 
 **Source Code:** [Project Repository](https://github.com/betzatatech/betzatatech.github.io/tree/main/VertikalSMA2026)
 
